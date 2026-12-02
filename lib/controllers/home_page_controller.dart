@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tailwind_cheat_sheet/data/data_loader.dart';
 import 'package:tailwind_cheat_sheet/data/tailwind_category.dart';
 
