@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tailwind_cheat_sheet/engine/tailwind.dart';
+import 'package:tailwind_cheat_sheet/main.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -38,5 +39,28 @@ void main() {
       expect(engine.css(name), isNotNull, reason: name);
     }
     debugPrint('CSS for 1000 classes took ${stopwatch.elapsedMilliseconds}ms');
+  });
+
+  testWidgets('searching shows the CSS for the typed class', (tester) async {
+    await tester.pumpWidget(const MyApp());
+    for (var i = 0; i < 100 && find.byType(TextField).evaluate().isEmpty; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump();
+    }
+
+    // Set the text through the controller: under `flutter drive --profile`,
+    // tester.enterText() doesn't reach the field.
+    tester.widget<TextField>(find.byType(TextField)).controller!.text =
+        'md:hover:bg-red-500/50';
+    await tester.pump();
+
+    expect(
+      find.descendant(
+        of: find.byType(Card),
+        matching: find.textContaining('@media (width >= 48rem /* 768px */)'),
+      ),
+      findsOneWidget,
+    );
   });
 }

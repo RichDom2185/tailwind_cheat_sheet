@@ -1,15 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tailwind_cheat_sheet/data/data_loader.dart';
+import 'package:tailwind_cheat_sheet/engine/tailwind.dart';
 import 'package:tailwind_cheat_sheet/pages/home_page.dart';
+import 'package:tailwind_cheat_sheet/pages/tailwind_loader.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await DataLoader.init();
+void main() {
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.loadTailwind = TailwindEngine.load});
+
+  /// Starts Tailwind CSS. Tests pass a fake.
+  final Future<Tailwind> Function() loadTailwind;
 
   // This widget is the root of your application.
   @override
@@ -24,7 +26,10 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      home: TailwindLoader(
+        load: loadTailwind,
+        builder: (context, tailwind) => HomePage(tailwind: tailwind),
+      ),
     );
   }
 }
