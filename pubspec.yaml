@@ -36,6 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.6
 
   material_ui: any
+  jsf: ^1.2.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -48,6 +49,8 @@ dev_dependencies:
   flutter_lints: ^3.0.0
 
   flutter_launcher_icons: "^0.13.1"
+  integration_test:
+    sdk: flutter
 
 flutter_launcher_icons:
   android: "launcher_icon"
@@ -79,8 +82,8 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/classes.json
-    - assets/keymap.json
+    # Tailwind CSS compiler bundle, built from js/ with `pnpm run build`.
+    - assets/tailwind/engine.js
     - assets/icon/icon.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
